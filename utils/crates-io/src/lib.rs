@@ -135,12 +135,7 @@ pub async fn test(package: &str, test: &str) -> Result<ExitStatus> {
 
 /// Publish the input package
 pub async fn publish(manifest: &str, dry_run: bool) -> Result<ExitStatus> {
-    let mut args = vec![
-        "publish",
-        "--manifest-path",
-        manifest,
-        "--allow-dirty",
-    ];
+    let mut args = vec!["publish", "--manifest-path", manifest, "--allow-dirty"];
 
     if dry_run {
         args.push("--dry-run");
