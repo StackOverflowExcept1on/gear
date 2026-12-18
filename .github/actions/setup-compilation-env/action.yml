@@ -158,8 +158,16 @@ runs:
         cargo xwin env \
           | sed -e 's/^export //' \
                 -e 's/;$//' \
-                -e 's/="\(.*\)"$/=\1/' \
-          | grep -v '^unset ' >> "$GITHUB_ENV"
+                -e 's/^unset /#unset /' \
+          | while IFS= read -r line; do
+              [[ "$line" == \#unset* ]] && continue
+              [[ -z "$line" ]] && continue
+              key="${line%%=*}"
+              value="${line#*=}"
+              value="${value%\"}"
+              value="${value#\"}"
+              echo "$key=$value" >> "$GITHUB_ENV"
+            done
       shell: bash
 
     - name: "Install: Dev Drive"
