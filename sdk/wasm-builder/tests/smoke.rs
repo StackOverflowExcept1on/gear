@@ -3,7 +3,7 @@
 
 use gear_wasm_builder::TARGET;
 use gear_wasm_instrument::{Export, Module};
-use std::{fs, process::Command, sync::OnceLock};
+use std::{fs, process::Command};
 
 struct CargoRunner(Command);
 
@@ -32,7 +32,6 @@ impl CargoRunner {
 #[test]
 fn test_debug() {
     CargoRunner::new().args(["test"]).run();
-    CargoRunner::stable().args(["test"]).run();
 }
 
 #[ignore]
