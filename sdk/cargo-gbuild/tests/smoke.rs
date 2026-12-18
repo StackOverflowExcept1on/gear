@@ -54,38 +54,11 @@ fn test_compile() -> Result<()> {
 
 #[test]
 fn test_program_tests() {
-    // NOTE: workaround for installing stable toolchain if not exist
-    // This is momently only for adapting the environment (nightly)
-    // of our CI.
-    {
-        let targets = Command::new("rustup")
-            .args(["target", "list", "--toolchain", "stable"])
-            .output()
-            .expect("Failed to list rust toolchains")
-            .stdout;
-
-        if !String::from_utf8_lossy(&targets).contains("wasm32v1-none (installed)") {
-            assert!(
-                Command::new("rustup")
-                    .args([
-                        "toolchain",
-                        "install",
-                        "stable",
-                        "--target",
-                        "wasm32v1-none",
-                    ])
-                    .status()
-                    .expect("Failed to install stable toolchain")
-                    .success()
-            );
-        }
-    }
-
     // Capture the spawned cargo's output so CI failures are diagnosable
     // (the nextest ci profile suppresses test output otherwise).
     let output = Command::new("cargo")
         .current_dir("test-program")
-        .args(["+stable", "test", "--manifest-path", "Cargo.toml"])
+        .args(["test", "--manifest-path", "Cargo.toml"])
         .output()
         .expect("Failed to run the tests of cargo-gbuild/test-program");
 

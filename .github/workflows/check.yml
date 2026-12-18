@@ -181,10 +181,8 @@ jobs:
       - name: "Install: Rust toolchain"
         uses: ./.github/actions/install-rust
 
-      - name: "Install: Rust stable toolchain"
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32v1-none
+      - name: "Install: Rust toolchain"
+        uses: ./.github/actions/install-rust
 
       - name: "Install: Compilation environment"
         uses: ./.github/actions/setup-compilation-env
@@ -225,10 +223,8 @@ jobs:
       - name: "Install: Rust toolchain"
         uses: ./.github/actions/install-rust
 
-      - name: "Install: Rust stable toolchain"
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32v1-none
+      - name: "Install: Rust toolchain"
+        uses: ./.github/actions/install-rust
 
       - name: "Disable workspace-hack"
         uses: ./.github/actions/disable-workspace-hack
@@ -239,9 +235,9 @@ jobs:
       - name: "Check clippy: no_std crates"
         run: ./scripts/gear.sh clippy no_std --locked
 
-      - run: cargo +stable check -p gstd --target wasm32v1-none
-      - run: cargo +stable check --manifest-path sdk/wasm-builder/test-program/Cargo.toml
-      - run: cargo +stable check --manifest-path sdk/cargo-gbuild/test-program/Cargo.toml --workspace --target wasm32v1-none
+      - run: cargo check -p gstd --target wasm32v1-none
+      - run: cargo check --manifest-path sdk/wasm-builder/test-program/Cargo.toml
+      - run: cargo check --manifest-path sdk/cargo-gbuild/test-program/Cargo.toml --workspace --target wasm32v1-none
 
   vara-runtime-imports:
     runs-on: ubuntu-24.04

@@ -340,10 +340,8 @@ jobs:
       - name: "Install: Setup linker"
         uses: ./.github/actions/setup-linker
 
-      - name: "Install: Rust stable toolchain"
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32v1-none
+      - name: "Install: Rust toolchain"
+        uses: ./.github/actions/install-rust
 
       - name: "Disable workspace-hack"
         uses: ./.github/actions/disable-workspace-hack
@@ -351,7 +349,7 @@ jobs:
       - name: "Test: crates-io packages publishing"
         env:
           CARGO_PROFILE_DEV_DEBUG: 0
-        run: cargo +stable run -p crates-io -- publish --simulate --registry-path /tmp/cargo-http-registry
+        run: cargo run -p crates-io -- publish --simulate --registry-path /tmp/cargo-http-registry
 
   try-runtime:
     needs: [dynamic-matrix, gear-cli]

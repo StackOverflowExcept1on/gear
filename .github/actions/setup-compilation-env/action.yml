@@ -149,12 +149,17 @@ runs:
     - name: "Install: Windows openssl env"
       if: inputs.target == 'x86_64-pc-windows-msvc'
       run: |
-        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_NO_VENDOR=1" >> $GITHUB_ENV
-        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_INCLUDE_DIR=${{ runner.temp }}/openssl_extracted/app/include" >> $GITHUB_ENV
-        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_LIB_DIR=${{ runner.temp }}/openssl_extracted/app/lib/VC/x64/MT" >> $GITHUB_ENV
-        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_LIBS=libcrypto_static:libssl_static" >> $GITHUB_ENV
-        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_STATIC=1" >> $GITHUB_ENV
-        cargo xwin env | sed -e 's/^export //' -e 's/;$//' -e 's/="\(.*\)"$/=\1/' >> $GITHUB_ENV
+        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_NO_VENDOR=1" >> "$GITHUB_ENV"
+        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_INCLUDE_DIR=${{ runner.temp }}/openssl_extracted/app/include" >> "$GITHUB_ENV"
+        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_LIB_DIR=${{ runner.temp }}/openssl_extracted/app/lib/VC/x64/MT" >> "$GITHUB_ENV"
+        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_LIBS=libcrypto_static:libssl_static" >> "$GITHUB_ENV"
+        echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_STATIC=1" >> "$GITHUB_ENV"
+
+        cargo xwin env \
+          | sed -e 's/^export //' \
+                -e 's/;$//' \
+                -e 's/="\(.*\)"$/=\1/' \
+          | grep -v '^unset ' >> "$GITHUB_ENV"
       shell: bash
 
     - name: "Install: Dev Drive"

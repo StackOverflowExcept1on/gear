@@ -12,13 +12,6 @@ impl CargoRunner {
         Self(Command::new("cargo"))
     }
 
-    fn stable() -> Self {
-        let mut cmd = Command::new("cargo");
-        cmd.arg("+stable");
-
-        Self(cmd)
-    }
-
     fn args<const SIZE: usize>(mut self, args: [&str; SIZE]) -> Self {
         self.0.args(args);
         self
@@ -35,27 +28,9 @@ impl CargoRunner {
     }
 }
 
-fn install_stable_toolchain() {
-    static STABLE_TOOLCHAIN: OnceLock<()> = OnceLock::new();
-
-    STABLE_TOOLCHAIN.get_or_init(|| {
-        let status = Command::new("rustup")
-            .arg("toolchain")
-            .arg("install")
-            .arg("stable")
-            .arg("--target")
-            .arg("wasm32v1-none")
-            .status()
-            .expect("rustup run error");
-        assert!(status.success());
-    });
-}
-
 #[ignore]
 #[test]
 fn test_debug() {
-    install_stable_toolchain();
-
     CargoRunner::new().args(["test"]).run();
     CargoRunner::stable().args(["test"]).run();
 }
@@ -63,28 +38,19 @@ fn test_debug() {
 #[ignore]
 #[test]
 fn build_debug() {
-    install_stable_toolchain();
-
     CargoRunner::new().args(["build"]).run();
-    CargoRunner::stable().args(["build"]).run();
 }
 
 #[ignore]
 #[test]
 fn test_release() {
-    install_stable_toolchain();
-
     CargoRunner::new().args(["test", "--release"]).run();
-    CargoRunner::stable().args(["test", "--release"]).run();
 }
 
 #[ignore]
 #[test]
 fn build_release() {
-    install_stable_toolchain();
-
     CargoRunner::new().args(["build", "--release"]).run();
-    CargoRunner::stable().args(["build", "--release"]).run();
 }
 
 #[test]

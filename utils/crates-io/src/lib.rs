@@ -127,7 +127,7 @@ pub const CARGO_REGISTRY_NAME: &str = "cargo-http-registry";
 /// Test the input package
 pub async fn test(package: &str, test: &str) -> Result<ExitStatus> {
     Command::new("cargo")
-        .args(["+stable", "test", "-p", package, "--", test])
+        .args(["test", "-p", package, "--", test])
         .status()
         .await
         .map_err(Into::into)
@@ -136,7 +136,6 @@ pub async fn test(package: &str, test: &str) -> Result<ExitStatus> {
 /// Publish the input package
 pub async fn publish(manifest: &str, dry_run: bool) -> Result<ExitStatus> {
     let mut args = vec![
-        "+stable",
         "publish",
         "--manifest-path",
         manifest,
@@ -157,7 +156,7 @@ pub async fn publish(manifest: &str, dry_run: bool) -> Result<ExitStatus> {
 /// Add owner to the input package
 pub async fn add_owner(package: &str, owner: &str) -> Result<ExitStatus> {
     Command::new("cargo")
-        .args(["+stable", "owner", "--add", owner, package])
+        .args(["owner", "--add", owner, package])
         .status()
         .await
         .map_err(Into::into)
