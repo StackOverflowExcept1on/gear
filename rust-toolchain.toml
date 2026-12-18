@@ -1,4 +1,4 @@
 [toolchain]
-channel = "nightly-2026-07-21"
-components = ["rustfmt", "clippy", "llvm-tools"]
+channel = "stable"
+components = ["llvm-tools"]
 targets = ["wasm32v1-none"]

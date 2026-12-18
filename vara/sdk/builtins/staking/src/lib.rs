@@ -18,13 +18,12 @@
 //! so that the contract can later use the staking API to nominate validators.
 //!
 //! ```ignore
-//! use gstd::{msg, ActorId};
+//! use gstd::{ActorId, actor_id, msg};
 //! use gbuiltins::staking::{Request, RewardAccount};
 //! use parity_scale_codec::Encode;
 //!
-//! const BUILTIN_ADDRESS: ActorId = ActorId::new(hex_literal::hex!(
-//!     "77f65ef190e11bfecb8fc8970fd3749e94bed66a23ec2f7a3623e785d0816761"
-//! ));
+//! const BUILTIN_ADDRESS: ActorId =
+//!     actor_id!("0x77f65ef190e11bfecb8fc8970fd3749e94bed66a23ec2f7a3623e785d0816761");
 //!
 //! #[gstd::async_main]
 //! async fn main() {

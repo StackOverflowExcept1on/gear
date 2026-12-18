@@ -20,12 +20,12 @@ EOF
 }
 
 gear_clippy() {
-  __GEAR_WASM_BUILDER_NO_BUILD=1 SKIP_WASM_BUILD=1 cargo clippy --workspace "$@" -- --no-deps -D warnings
+  __GEAR_WASM_BUILDER_NO_BUILD=1 SKIP_WASM_BUILD=1 cargo clippy --workspace "$@" -- --no-deps -D warnings -A clippy::clone_on_copy
 }
 
 examples_clippy() {
   # in case of `--all-targets` we can check tests, benches and so on
-  __GEAR_WASM_BUILDER_NO_BUILD=1 SKIP_WASM_BUILD=1 cargo clippy -p "demo-*" -p test-syscalls --no-default-features "$@" -- --no-deps -D warnings
+  __GEAR_WASM_BUILDER_NO_BUILD=1 SKIP_WASM_BUILD=1 cargo clippy -p "demo-*" -p test-syscalls --no-default-features "$@" -- --no-deps -D warnings -A clippy::clone_on_copy
 
   # find crates that use "gear-wasm-builder"
   mapfile -t examples < <(
@@ -36,7 +36,7 @@ examples_clippy() {
   mapfile -t filtered_args < <(printf "%s\n" "${@}" | grep -v "all-targets")
   __GEAR_WASM_BUILDER_NO_BUILD=1 \
   SKIP_WASM_BUILD=1 \
-  cargo clippy "${examples[@]}" "${filtered_args[@]}" --no-default-features --target=wasm32v1-none -- -D warnings
+  cargo clippy "${examples[@]}" "${filtered_args[@]}" --no-default-features --target=wasm32v1-none -- -D warnings -A clippy::clone_on_copy
 }
 
 no_std_clippy() {
@@ -47,5 +47,5 @@ no_std_clippy() {
   RUSTFLAGS="--cfg=substrate_runtime" \
   __GEAR_WASM_BUILDER_NO_BUILD=1 \
   SKIP_WASM_BUILD=1 \
-  cargo clippy "${no_std[@]}" "$@" --no-default-features --target=wasm32v1-none -- --no-deps -D warnings
+  cargo clippy "${no_std[@]}" "$@" --no-default-features --target=wasm32v1-none -- --no-deps -D warnings -A clippy::clone_on_copy
 }

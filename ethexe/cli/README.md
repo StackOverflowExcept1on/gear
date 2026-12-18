@@ -168,7 +168,7 @@ The value parser accepts either raw integers or formatted currency strings:
 Examples:
 
 ```bash
-ethexe tx --sender 0x... upload ./target/wasm32-unknown-unknown/release/demo_ping.opt.wasm --watch
+ethexe tx --sender 0x... upload ./target/wasm32v1-none/release/demo_ping.opt.wasm --watch
 ethexe tx --sender 0x... create 0x... --salt 0x...
 ethexe tx --sender 0x... --vara-eth-rpc ws://127.0.0.1:9944 send-message 0xMirror 0x50494e47 0 --watch
 ethexe tx --sender 0x... --vara-eth-rpc ws://127.0.0.1:9944 send-message 0xMirror 0x50494e47 0 --injected --watch

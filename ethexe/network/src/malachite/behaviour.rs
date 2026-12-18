@@ -257,7 +257,7 @@ impl NetworkBehaviour for Behaviour {
         let Self {
             broadcast,
             sync,
-            validator_proof,
+            validator_proof: _,
             sync_broadcast_topic: _,
         } = self;
 
@@ -268,9 +268,7 @@ impl NetworkBehaviour for Behaviour {
             Either::Left(Either::Right(event)) => {
                 sync.on_connection_handler_event(peer_id, connection_id, event)
             }
-            Either::Right(event) => {
-                validator_proof.on_connection_handler_event(peer_id, connection_id, event)
-            }
+            Either::Right(event) => match event {},
         }
     }
 

@@ -14,9 +14,9 @@ RUN apt update -y && \
     wget https://sh.rustup.rs/rustup-init.sh && \
     chmod +x rustup-init.sh && \
     ./rustup-init.sh -y ;  \
-    rustup update nightly && \
-    rustup target add wasm32v1-none --toolchain nightly && \
-    rustup default nightly; \
+    rustup update stable && \
+    rustup target add wasm32v1-none --toolchain stable && \
+    rustup default stable; \
     # Install cargo-fuzz \
     cargo install --version 0.11.2 cargo-fuzz; \
     # Set rights \

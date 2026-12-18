@@ -178,7 +178,7 @@ impl ProtocolTimelines {
     #[inline(always)]
     pub fn era_from_ts(&self, ts: u64) -> Option<u64> {
         ts.checked_sub(self.genesis_ts)
-            .map(|delta| delta / self.era.get())
+            .map(|delta| delta / self.era)
     }
 
     /// Returns the timestamp since which the given era started.
@@ -214,7 +214,7 @@ impl ProtocolTimelines {
     #[inline(always)]
     pub fn slot_from_ts(&self, ts: u64) -> Option<u64> {
         ts.checked_sub(self.genesis_ts)
-            .map(|delta| delta / self.slot.get())
+            .map(|delta| delta / self.slot)
     }
 }
 

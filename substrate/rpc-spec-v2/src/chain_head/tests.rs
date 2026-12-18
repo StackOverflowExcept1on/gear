@@ -9,7 +9,6 @@ use crate::{
     common::events::{StorageQuery, StorageQueryType, StorageResultType},
     hex_string,
 };
-use assert_matches::assert_matches;
 use codec::{Decode, Encode};
 use futures::Future;
 use jsonrpsee::{
@@ -30,6 +29,7 @@ use sp_core::{
 };
 use sp_runtime::traits::Block as BlockT;
 use std::{
+    assert_matches,
     collections::{HashMap, HashSet},
     fmt::Debug,
     sync::Arc,

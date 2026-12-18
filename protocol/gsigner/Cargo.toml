@@ -13,6 +13,10 @@ license.workspace = true
 keywords = ["cryptography", "ethereum", "substrate", "signing", "keystore"]
 categories = ["cryptography", "cryptography::cryptocurrencies", "command-line-utilities"]
 
+[package.metadata.cargo-shear]
+# we need it for applying full_crypto feature
+ignored = ["sp-application-crypto"]
+
 [[bin]]
 name = "gsigner"
 path = "src/bin/gsigner.rs"
@@ -108,7 +112,3 @@ codec = ["dep:parity-scale-codec", "dep:scale-info"]
 keyring = ["std", "serde", "dep:nacl"]
 serde = ["dep:serde"]
 peer-id = ["dep:libp2p-identity"]
-
-[package.metadata.cargo-shear]
-# we need it for applying full_crypto feature
-ignored = ["sp-application-crypto"]

@@ -12,6 +12,9 @@ license.workspace = true
 keywords = ["ethexe", "ethereum", "eip4844", "blobs", "async"]
 categories = ["asynchronous", "cryptography::cryptocurrencies"]
 
+[lints]
+workspace = true
+
 [dependencies]
 ethexe-common = { workspace = true, features = ["std"] }
 gprimitives = { workspace = true, features = ["std"] }
@@ -35,6 +38,3 @@ ethexe-db = { workspace = true, features = ["mock"] }
 gprimitives = { workspace = true, features = ["ethexe", "std"] }
 gsigner.workspace = true
 ethexe-ethereum.workspace = true
-
-[lints]
-workspace = true

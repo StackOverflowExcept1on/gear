@@ -16,7 +16,6 @@ use super::{
     *,
 };
 
-use assert_matches::assert_matches;
 use codec::{Decode, Encode};
 use jsonrpsee::{
     core::EmptyServerParams as EmptyParams, rpc_params, MethodsError as Error, RpcModule,
@@ -30,7 +29,7 @@ use sp_runtime::{
     traits::{Block as BlockT, Header as HeaderT},
     SaturatedConversion,
 };
-use std::{collections::HashMap, sync::Arc};
+use std::{assert_matches, collections::HashMap, sync::Arc};
 use substrate_test_runtime::Transfer;
 use substrate_test_runtime_client::{
     prelude::*, runtime, Backend, BlockBuilderExt, Client, ClientBlockImportExt,

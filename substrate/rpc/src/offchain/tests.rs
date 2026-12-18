@@ -5,8 +5,8 @@
 
 use super::*;
 use crate::testing::{allow_unsafe, deny_unsafe};
-use assert_matches::assert_matches;
 use sp_core::{offchain::storage::InMemOffchainStorage, Bytes};
+use std::assert_matches;
 
 #[test]
 fn local_storage_should_work() {
@@ -38,14 +38,10 @@ fn offchain_calls_considered_unsafe() {
 
     assert_matches!(
         offchain.set_local_storage(&ext, StorageKind::PERSISTENT, key.clone(), value.clone()),
-        Err(Error::UnsafeRpcCalled(e)) => {
-            assert_eq!(e.to_string(), "RPC call is unsafe to be called externally")
-        }
+        Err(Error::UnsafeRpcCalled(e)) if e.to_string() == "RPC call is unsafe to be called externally"
     );
     assert_matches!(
         offchain.get_local_storage(&ext, StorageKind::PERSISTENT, key),
-        Err(Error::UnsafeRpcCalled(e)) => {
-            assert_eq!(e.to_string(), "RPC call is unsafe to be called externally")
-        }
+        Err(Error::UnsafeRpcCalled(e)) if e.to_string() == "RPC call is unsafe to be called externally"
     );
 }

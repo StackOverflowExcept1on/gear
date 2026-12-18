@@ -5,7 +5,6 @@
 
 use super::{helpers::SyncState, *};
 use crate::DenyUnsafe;
-use assert_matches::assert_matches;
 use futures::prelude::*;
 use jsonrpsee::{core::EmptyServerParams as EmptyParams, MethodsError as RpcError, RpcModule};
 use sc_network::{self, config::Role, PeerId};
@@ -13,7 +12,7 @@ use sc_rpc_api::system::helpers::PeerInfo;
 use sc_utils::mpsc::tracing_unbounded;
 use sp_core::H256;
 use std::{
-    env,
+    assert_matches, env,
     io::{BufRead, BufReader, Write},
     process::{Command, Stdio},
     thread,

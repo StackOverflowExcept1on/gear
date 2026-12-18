@@ -16,7 +16,6 @@
 // limitations under the License.
 
 #![cfg_attr(not(feature = "std"), no_std)]
-#![feature(associated_type_defaults)]
 #![allow(
     clippy::manual_inspect,
     clippy::useless_conversion,
@@ -75,10 +74,9 @@ pub mod pallet {
     #[pallet::config]
     pub trait Config: frame_system::Config {
         /// Admission for initial activation and consensus restarts, including Root calls.
-        type NewGenesisOrigin: EnsureOriginWithArg<Self::RuntimeOrigin, BlockNumberFor<Self>> =
-            frame_support::traits::AsEnsureOriginWithArg<frame_system::EnsureRoot<Self::AccountId>>;
+        type NewGenesisOrigin: EnsureOriginWithArg<Self::RuntimeOrigin, BlockNumberFor<Self>>;
         /// Cost of the runtime-specific admission checks.
-        type NewGenesisValidationWeight: Get<Weight> = ();
+        type NewGenesisValidationWeight: Get<Weight>;
         /// Authority identifier type
         type BeefyId: Member
             + Parameter

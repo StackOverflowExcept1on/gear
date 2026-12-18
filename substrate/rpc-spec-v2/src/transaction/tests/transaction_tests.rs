@@ -7,12 +7,11 @@ use crate::{
     hex_string,
     transaction::{TransactionBlock, TransactionEvent},
 };
-use assert_matches::assert_matches;
 use codec::Encode;
 use jsonrpsee::rpc_params;
 use sc_transaction_pool_api::{ChainEvent, MaintainedTransactionPool};
 use sp_core::H256;
-use std::{sync::Arc, vec};
+use std::{assert_matches, sync::Arc, vec};
 use substrate_test_runtime_client::AccountKeyring::*;
 use substrate_test_runtime_transaction_pool::uxt;
 

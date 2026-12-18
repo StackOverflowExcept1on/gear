@@ -6,13 +6,12 @@
 use self::error::Error;
 use super::*;
 use crate::testing::{allow_unsafe, test_executor, timeout_secs};
-use assert_matches::assert_matches;
 use futures::executor;
 use jsonrpsee::{core::EmptyServerParams as EmptyParams, MethodsError as RpcError};
 use sc_block_builder::BlockBuilderBuilder;
 use sp_consensus::BlockOrigin;
 use sp_core::{hash::H256, storage::ChildInfo};
-use std::sync::Arc;
+use std::{assert_matches, sync::Arc};
 use substrate_test_runtime_client::{
     prelude::*,
     runtime::{ExtrinsicBuilder, Transfer},

@@ -18,7 +18,7 @@ targets = ["x86_64-unknown-linux-gnu"]
 
 [dependencies]
 sp-application-crypto = { features = ["serde"], workspace = true }
-sp-consensus-aura = { features = ["serde"], workspace = true }
+sp-consensus-aura = { version = "0.40.0", git = "https://github.com/paritytech/polkadot-sdk.git", rev = "298f676c91d64f15f38ea7fd78f125c5889ab09c", features = ["serde"], default-features = false }
 sp-consensus-babe = { features = ["serde"], workspace = true }
 sp-genesis-builder.workspace = true
 sp-block-builder.workspace = true
@@ -46,7 +46,7 @@ pallet-timestamp.workspace = true
 sp-consensus-grandpa = { features = ["serde"], workspace = true }
 sp-trie.workspace = true
 sp-transaction-pool.workspace = true
-trie-db = { workspace = true }
+trie-db = { version = "0.29.1", default-features = false }
 sc-service = { features = ["test-helpers"], optional = true, workspace = true }
 sp-state-machine.workspace = true
 sp-externalities.workspace = true

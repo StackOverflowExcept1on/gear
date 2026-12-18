@@ -136,7 +136,6 @@ pub mod ext {
     /// ```rust,ignore
     /// #![no_std]
     /// #![feature(alloc_error_handler)]
-    /// #![feature(allocator_api)]
     ///
     /// extern crate alloc;
     ///

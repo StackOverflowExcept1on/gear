@@ -6,7 +6,6 @@
 use super::*;
 
 use crate::testing::{test_executor, timeout_secs};
-use assert_matches::assert_matches;
 use codec::{DecodeAll, Encode};
 use jsonrpsee::{core::EmptyServerParams as EmptyParams, MethodsError as RpcError, RpcModule};
 use sc_rpc_api::DenyUnsafe;
@@ -22,7 +21,7 @@ use sp_core::{
 use sp_crypto_hashing::blake2_256;
 use sp_keystore::{testing::MemoryKeystore, Keystore};
 use sp_runtime::{traits::OpaqueKeys, Perbill};
-use std::sync::Arc;
+use std::{assert_matches, sync::Arc};
 use substrate_test_runtime_client::{
     self,
     runtime::{Block, Extrinsic, ExtrinsicBuilder, SessionKeys, Transfer},

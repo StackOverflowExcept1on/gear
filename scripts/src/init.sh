@@ -21,12 +21,10 @@ EOF
 
 wasm_init() {
   if [ -z $CI_PROJECT_NAME ] ; then
-    rustup update nightly
     rustup update stable
   fi
 
   rustup target add wasm32v1-none --toolchain stable
-  rustup target add wasm32v1-none --toolchain nightly
 }
 
 cargo_init() {

@@ -6,18 +6,16 @@ use ark_bls12_381::{Bls12_381, G1Affine, G2Affine};
 use ark_ec::pairing::Pairing;
 use gbuiltin_bls381::*;
 use gstd::{
-    ActorId,
+    ActorId, actor_id,
     codec::{Decode, Encode},
     msg,
     prelude::*,
 };
-use hex_literal::hex;
 
 type ArkScale<T> = ark_scale::ArkScale<T, { ark_scale::HOST_CALL }>;
 
-const BUILTIN_BLS381: ActorId = ActorId::new(hex!(
-    "6b6e292c382945e80bf51af2ba7fe9f458dcff81ae6075c46f9095e1bbecdc37"
-));
+const BUILTIN_BLS381: ActorId =
+    actor_id!("0x6b6e292c382945e80bf51af2ba7fe9f458dcff81ae6075c46f9095e1bbecdc37");
 
 #[allow(dead_code)]
 #[derive(Default)]

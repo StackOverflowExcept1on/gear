@@ -30,7 +30,7 @@ impl<Balance: BalanceTrait> Imbalance for PositiveImbalance<Balance> {
         } else {
             Err(ImbalanceError)
         }
-        // if self.0 > Balance::max_value() - amount_value {
+        // if self.0 > Balance::MAX - amount_value {
         //     return Err(ImbalanceError::Overflow);
         // }
         // *amount = Some(amount_value + self.0);

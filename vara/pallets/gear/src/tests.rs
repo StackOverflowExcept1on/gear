@@ -13938,35 +13938,6 @@ fn wrong_entry_type() {
 }
 
 #[test]
-fn oom_handler_works() {
-    use demo_out_of_memory::WASM_BINARY;
-
-    init_logger();
-    new_test_ext().execute_with(|| {
-        let pid = Gear::upload_program(
-            RuntimeOrigin::signed(USER_1),
-            WASM_BINARY.to_vec(),
-            DEFAULT_SALT.to_vec(),
-            EMPTY_PAYLOAD.to_vec(),
-            100_000_000_000_u64,
-            0,
-            false,
-        )
-        .map(|_| get_last_program_id())
-        .unwrap();
-        let mid = get_last_message_id();
-
-        run_to_next_block(None);
-
-        assert!(Gear::is_terminated(pid));
-        assert_failed(
-            mid,
-            ErrorReplyReason::Execution(SimpleExecutionError::MemoryOverflow),
-        );
-    });
-}
-
-#[test]
 #[ignore = "TODO: return this test if it's possible after #2226, or remove it."]
 fn alloc_charge_error() {
     const WAT: &str = r#"

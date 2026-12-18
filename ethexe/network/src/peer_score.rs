@@ -303,12 +303,11 @@ impl NetworkBehaviour for Behaviour {
 
     fn on_connection_handler_event(
         &mut self,
-        peer_id: PeerId,
-        connection_id: ConnectionId,
+        _peer_id: PeerId,
+        _connection_id: ConnectionId,
         event: THandlerOutEvent<Self>,
     ) {
-        self.block_list
-            .on_connection_handler_event(peer_id, connection_id, event);
+        match event {}
     }
 
     fn poll(
@@ -346,10 +345,10 @@ impl NetworkBehaviour for Behaviour {
 mod tests {
     use super::*;
     use crate::utils::tests::init_logger;
-    use assert_matches::assert_matches;
     use futures::future;
     use libp2p::{Swarm, swarm::SwarmEvent};
     use libp2p_swarm_test::SwarmExt;
+    use std::assert_matches;
     use tokio::time;
 
     async fn new_swarm_with_config(config: Config) -> Swarm<Behaviour> {

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Gear Protocol — a Substrate-based platform for running WebAssembly smart contracts (programs) with an actor-model message-passing architecture. The main network is **Vara**. The repo also contains **ethexe**, a layer that runs Gear programs on Ethereum.
 
-- Rust edition 2024, MSRV 1.94.1, pinned nightly `nightly-2026-07-21` (see `rust-toolchain.toml`)
+- Rust edition 2024, MSRV 1.94.1, pinned stable (see `rust-toolchain.toml`)
 - 114-crate Cargo workspace; default member is `node/cli` (the Vara node binary)
 - `ethexe/` is excluded from the main workspace and has its own Cargo.toml + Solidity contracts (Foundry/Forge)
 - Sails framework lives in a separate repo (github.com/gear-tech/sails), not here
@@ -320,7 +320,7 @@ Native runtime (std):   core-backend → core-processor → pallets → runtime/
 
 `utils/wasm-builder` hooks into `build.rs` to compile Gear programs:
 1. Reads `CARGO_MANIFEST_DIR` and feature flags
-2. Compiles to `wasm32-unknown-unknown` with nightly toolchain
+2. Compiles to `wasm32v1-none` with stable toolchain
 3. Applies `wasm-instrument` for gas metering and stack height checks
 4. Optimizes via `wasm-optimizer`
 5. Set `__GEAR_WASM_BUILDER_NO_BUILD=1` or `SKIP_WASM_BUILD=1` to skip (used in doc tests)

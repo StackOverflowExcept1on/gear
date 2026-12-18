@@ -2106,7 +2106,7 @@ dependencies = [
  "futures-lite",
  "parking",
  "polling",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "slab",
  "windows-sys 0.61.2",
 ]
@@ -2148,7 +2148,7 @@ dependencies = [
  "cfg-if",
  "event-listener 5.4.1",
  "futures-lite",
- "rustix 1.1.3",
+ "rustix 1.1.6",
 ]
 
 [[package]]
@@ -2174,7 +2174,7 @@ dependencies = [
  "cfg-if",
  "futures-core",
  "futures-io",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "signal-hook-registry",
  "slab",
  "windows-sys 0.61.2",
@@ -4425,7 +4425,6 @@ dependencies = [
  "gear-wasm-builder",
  "gear-workspace-hack",
  "gstd",
- "hex-literal",
  "parity-scale-codec",
 ]
 
@@ -4675,15 +4674,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "demo-out-of-memory"
-version = "0.1.0"
-dependencies = [
- "gear-wasm-builder",
- "gear-workspace-hack",
- "gstd",
-]
-
-[[package]]
 name = "demo-panic-payload"
 version = "0.1.0"
 dependencies = [
@@ -4872,7 +4862,6 @@ dependencies = [
  "gear-workspace-hack",
  "gstd",
  "hashbrown 0.14.5",
- "hex-literal",
  "parity-scale-codec",
 ]
 
@@ -5942,7 +5931,6 @@ dependencies = [
  "arc-malachitebft-engine",
  "arc-malachitebft-network",
  "arc-malachitebft-sync",
- "assert_matches",
  "async-trait",
  "auto_impl",
  "bytes",
@@ -6016,7 +6004,7 @@ dependencies = [
  "libc",
  "thiserror 2.0.17",
  "tokio",
- "which",
+ "which 8.0.7",
 ]
 
 [[package]]
@@ -7671,7 +7659,7 @@ dependencies = [
  "gear-workspace-hack",
  "rand 0.8.5",
  "smallvec",
- "which",
+ "which 8.0.7",
 ]
 
 [[package]]
@@ -7751,7 +7739,6 @@ dependencies = [
 name = "gear-sandbox"
 version = "2.2.1"
 dependencies = [
- "assert_matches",
  "gear-sandbox-env",
  "gear-sandbox-interface",
  "gear-wasmtime-cache",
@@ -8022,7 +8009,7 @@ dependencies = [
  "wasmparser 0.230.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "wasmtime",
  "wat",
- "which",
+ "which 8.0.7",
 ]
 
 [[package]]
@@ -8294,7 +8281,7 @@ dependencies = [
  "rustc-hash 1.1.0",
  "rustc-hash 2.1.1",
  "rustc-hex",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "rustls 0.23.36",
  "rustls-webpki 0.103.8",
  "sc-client-db",
@@ -11423,6 +11410,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df1d3c3b53da64cf5760482273a98e575c651a67eec7f77df96b5b642de8f039"
 
 [[package]]
+name = "linux-raw-sys"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+
+[[package]]
 name = "lioness"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11743,7 +11736,7 @@ version = "0.6.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ad38eb12aea514a0466ea40a80fd8cc83637065948eb4a426e4aa46261175227"
 dependencies = [
- "rustix 1.1.3",
+ "rustix 1.1.6",
 ]
 
 [[package]]
@@ -13054,7 +13047,6 @@ dependencies = [
  "demo-init-wait",
  "demo-init-wait-reply-exit",
  "demo-mul-by-const",
- "demo-out-of-memory",
  "demo-ping",
  "demo-program-factory",
  "demo-program-generator",
@@ -14474,7 +14466,7 @@ dependencies = [
  "concurrent-queue",
  "hermit-abi 0.5.2",
  "pin-project-lite",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "windows-sys 0.61.2",
 ]
 
@@ -14910,7 +14902,7 @@ dependencies = [
  "regex",
  "syn 1.0.109",
  "tempfile",
- "which",
+ "which 4.4.2",
 ]
 
 [[package]]
@@ -15999,14 +15991,14 @@ dependencies = [
 
 [[package]]
 name = "rustix"
-version = "1.1.3"
+version = "1.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "146c9e247ccc180c1f61615433868c99f3de3ae256a30a43b49f67c2d9171f34"
+checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
 dependencies = [
  "bitflags 2.10.0",
  "errno",
  "libc",
- "linux-raw-sys 0.11.0",
+ "linux-raw-sys 0.12.1",
  "windows-sys 0.61.2",
 ]
 
@@ -16695,7 +16687,7 @@ dependencies = [
  "parity-scale-codec",
  "parking_lot 0.12.5",
  "paste",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "sc-executor-common",
  "sc-runtime-test",
  "sp-allocator",
@@ -17026,7 +17018,6 @@ dependencies = [
 name = "sc-rpc"
 version = "40.0.0"
 dependencies = [
- "assert_matches",
  "futures",
  "jsonrpsee",
  "log",
@@ -17111,7 +17102,6 @@ name = "sc-rpc-spec-v2"
 version = "0.45.0"
 dependencies = [
  "array-bytes",
- "assert_matches",
  "futures",
  "futures-util",
  "hex",
@@ -19999,7 +19989,7 @@ dependencies = [
  "fastrand",
  "getrandom 0.3.4",
  "once_cell",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "windows-sys 0.61.2",
 ]
 
@@ -20018,7 +20008,7 @@ version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "60b8cb979cb11c32ce1603f8137b22262a9d131aaa5c37b5678025f22b8becd0"
 dependencies = [
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "windows-sys 0.60.2",
 ]
 
@@ -21647,7 +21637,7 @@ dependencies = [
  "postcard",
  "pulley-interpreter",
  "rayon",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "serde",
  "serde_derive",
  "smallvec",
@@ -21705,7 +21695,7 @@ dependencies = [
  "directories-next",
  "log",
  "postcard",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "serde",
  "serde_derive",
  "sha2 0.10.9",
@@ -21763,7 +21753,7 @@ dependencies = [
  "cc",
  "cfg-if",
  "libc",
- "rustix 1.1.3",
+ "rustix 1.1.6",
  "wasmtime-environ",
  "wasmtime-internal-versioned-export-macros",
  "windows-sys 0.61.2",
@@ -21950,6 +21940,15 @@ dependencies = [
  "home",
  "once_cell",
  "rustix 0.38.44",
+]
+
+[[package]]
+name = "which"
+version = "8.0.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "02dcfab1bfc27ac683a5d3575510a6790986484b7ff56ccfc0aece0ec490f7db"
+dependencies = [
+ "libc",
 ]
 
 [[package]]

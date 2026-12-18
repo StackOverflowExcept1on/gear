@@ -102,6 +102,7 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::assert_matches;
 
     #[tokio::test]
     async fn spawn_blocking_with_timeout_works() {
@@ -113,7 +114,7 @@ mod tests {
             })
             .await;
 
-        assert_matches::assert_matches!(task, Err(SpawnWithTimeoutError::Timeout));
+        assert_matches!(task, Err(SpawnWithTimeoutError::Timeout));
 
         let task = spawn_blocking_with_timeout(Some(Duration::from_millis(100)), |is_timed_out| {
             std::thread::sleep(Duration::from_millis(20));
@@ -122,6 +123,6 @@ mod tests {
         })
         .await;
 
-        assert_matches::assert_matches!(task, Ok(()));
+        assert_matches!(task, Ok(()));
     }
 }

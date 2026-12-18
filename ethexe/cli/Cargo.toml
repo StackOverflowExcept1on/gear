@@ -11,6 +11,9 @@ repository.workspace = true
 rust-version.workspace = true
 readme = "README.md"
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "ethexe"
 path = "src/main.rs"
@@ -58,6 +61,3 @@ heck.workspace = true
 reqwest.workspace = true
 form_urlencoded.workspace = true
 gear-workspace-hack.workspace = true
-
-[lints]
-workspace = true
