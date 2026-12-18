@@ -155,19 +155,8 @@ runs:
         echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_LIBS=libcrypto_static:libssl_static" >> "$GITHUB_ENV"
         echo "X86_64_PC_WINDOWS_MSVC_OPENSSL_STATIC=1" >> "$GITHUB_ENV"
 
-        cargo xwin env \
-          | sed -e 's/^export //' \
-                -e 's/;$//' \
-                -e 's/^unset /#unset /' \
-          | while IFS= read -r line; do
-              [[ "$line" == \#unset* ]] && continue
-              [[ -z "$line" ]] && continue
-              key="${line%%=*}"
-              value="${line#*=}"
-              value="${value%\"}"
-              value="${value#\"}"
-              echo "$key=$value" >> "$GITHUB_ENV"
-            done
+        eval "$(cargo xwin env)"
+        env | grep -E '^(CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_|CC_x86_64_pc_windows_msvc=|CXX_x86_64_pc_windows_msvc=|AR_x86_64_pc_windows_msvc=|RANLIB_x86_64_pc_windows_msvc=|BINDGEN_EXTRA_CLANG_ARGS_x86_64_pc_windows_msvc=|CFLAGS_x86_64_pc_windows_msvc=|CXXFLAGS_x86_64_pc_windows_msvc=|LIB=|TARGET_)' >> "$GITHUB_ENV"
       shell: bash
 
     - name: "Install: Dev Drive"
